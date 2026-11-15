@@ -1,10 +1,10 @@
 package com.isb.webplayer.ui.login;
 
 import android.app.Activity;
-import androidx.lifecycle.Observer;
+
 import androidx.lifecycle.ViewModelProvider;
 import android.content.Context;
-import android.content.Intent;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -15,7 +15,7 @@ import androidx.fragment.app.FragmentActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.KeyEvent;
+
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -35,6 +35,7 @@ import com.isb.webplayer.databinding.FragmentLoginBinding;
 import com.isb.webplayer.R;
 import com.isb.webplayer.emailservice;
 
+import java.util.Objects;
 
 
 public class LoginFragment extends Fragment {
@@ -165,12 +166,12 @@ public class LoginFragment extends Fragment {
 
                 @Override
                 public void onSuccess(String result) {
-                    listener.runOnUiThread(() -> Toast.makeText(getContext().getApplicationContext(), result, Toast.LENGTH_SHORT).show());
+                    listener.runOnUiThread(() -> Toast.makeText(requireContext().getApplicationContext(), result, Toast.LENGTH_SHORT).show());
                 }
 
                 @Override
                 public void onFailure(Exception e) {
-                    listener.runOnUiThread(() -> Toast.makeText(getContext().getApplicationContext(), e.getMessage(), Toast.LENGTH_SHORT).show());
+                    listener.runOnUiThread(() -> Toast.makeText(requireContext().getApplicationContext(), e.getMessage(), Toast.LENGTH_SHORT).show());
                 }
             });
 
@@ -228,7 +229,7 @@ public class LoginFragment extends Fragment {
         if (settings != null) {
             settings.setVisible(true);
             if (close != null) close.setVisible(true);
-            getView().setVisibility(View.GONE);
+            requireView().setVisibility(View.GONE);
             listener.onOptionsItemSelected(settings);
         }
 
