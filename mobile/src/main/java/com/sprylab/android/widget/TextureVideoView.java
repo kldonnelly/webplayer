@@ -123,7 +123,13 @@ public class TextureVideoView extends TextureView
  
     
     public void Mute(){
-        if(mediaPlayer!=null)mediaPlayer.setVolume(0,0);
+        try{
+            if(mediaPlayer!=null)mediaPlayer.setVolume(0,0);
+        } catch (IllegalStateException e) {
+            Log.d("Activity","SetVolume: IllegalStateException");
+
+        }
+
     }
     public TextureVideoView(Context context) {
         this(context, null);

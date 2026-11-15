@@ -223,11 +223,13 @@ public class LoginFragment extends Fragment {
     private void updateUiWithUser(LoggedInUserView model) {
         String welcome = getString(R.string.welcome) + model.getDisplayName();
         // TODO : initiate successful logged in experience
-        MenuItem item = menu.findItem(R.id.action_settings);
-        if (item != null) {
-            item.setVisible(true);
+        MenuItem settings = menu.findItem(R.id.action_settings);
+        MenuItem close = menu.findItem(R.id.action_close);
+        if (settings != null) {
+            settings.setVisible(true);
+            if (close != null) close.setVisible(true);
             getView().setVisibility(View.GONE);
-            listener.onOptionsItemSelected(item);
+            listener.onOptionsItemSelected(settings);
         }
 
 

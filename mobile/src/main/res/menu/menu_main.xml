@@ -21,11 +21,10 @@
         android:orderInCategory="101"
         android:title="Hide"
         app:showAsAction="never"/>
-
-
     <item android:id="@+id/action_close"
-    android:title="Close"
-    app:showAsAction="never"
+        android:title="Close"
+        android:visible="false"
+        app:showAsAction="never"
     android:orderInCategory="102" />
     <item
         android:id="@+id/action_debug"

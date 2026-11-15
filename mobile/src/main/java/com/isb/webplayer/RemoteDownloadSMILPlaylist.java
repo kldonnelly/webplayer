@@ -58,9 +58,9 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
     private OnEventListener<Integer> mCallBack;
     public Exception mException;
 
-    public RemoteDownloadSMILPlaylist( String contentonmediadrive ,OnEventListener callback)
+    public RemoteDownloadSMILPlaylist( String contentonmediadrive )
     {
-        mCallBack = callback;
+
         this.contentonmediadrive=  contentonmediadrive;
         Calendar rightNow=Calendar.getInstance();
 
@@ -79,6 +79,7 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
     @Override
     protected Integer doInBackground(URL... urls) {
         // TODO Auto-generated method stub
+        Log.d("ContentValues", "do in background");
         doc=getDocParser(urls[0]);
         if(doc!=null)return 1;
         if(mException==null)mException = new Exception("Unknown error");
@@ -90,7 +91,7 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
      * @param playlist
      * @return
      */
-    Document getDocParser(URL playlist) {
+    private Document getDocParser(URL playlist) {
 
         Document doc=null;
         HttpURLConnection urlConnection=null;
@@ -140,7 +141,7 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
     }
 
 
-    public int adjustAlpha(int color, float factor) {
+    private int adjustAlpha(int color, float factor) {
         int alpha = Math.round(Color.alpha(color) * factor);
         int red = Color.red(color);
         int green = Color.green(color);
@@ -150,7 +151,7 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
 
     @Override
     protected void onPostExecute(Integer result) {
-
+        Log.d("ContentValues", "onPostExecute");
         if(doc==null || result<0)
         {
 
@@ -343,7 +344,7 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
 
 
 
-    public void SaveDocument(Document doc){
+    private void SaveDocument(Document doc){
 
         try{
 
@@ -367,6 +368,10 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
     }
 
 
+    @Override
+    public void init(String dir) {
+        this.contentonmediadrive=  dir;
+    }
 
     @Override
     public void ExpireTime(Date expiretime) {
@@ -389,8 +394,9 @@ public class RemoteDownloadSMILPlaylist  extends AsyncTask<URL, Integer, Integer
     }
 
     @Override
-    public void Start(URL url) {
-    this.execute(url);
+    public void Start(URL url, OnEventListener callback) {
+        mCallBack = callback;
+        this.execute(url);
     }
 
     @Override

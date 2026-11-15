@@ -72,6 +72,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -101,7 +102,7 @@ import android.support.v7.preference.PreferenceFragmentCompat;
 import android.support.v7.preference.PreferenceManager;
 import android.widget.Toast;
 
-import net.pubnative.AdvertisingIdClient;
+//import net.pubnative.AdvertisingIdClient;
 
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -372,7 +373,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
 
-        if (dwnloadprms.TextContentList().size() > 0) {
+        if (!dwnloadprms.TextContentList().isEmpty()) {
             smiltextcontenindex = -1;
             textcontent stx = dwnloadprms.TextContentList().get(++smiltextcontenindex);
             tvMarq.setVisibility(View.VISIBLE);
@@ -550,7 +551,7 @@ public class MainActivity extends AppCompatActivity {
 
         setHideyBar();
 
-        ids.playlist = "";
+        ids.playlist = "none";
 
         PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 
@@ -795,7 +796,7 @@ public class MainActivity extends AppCompatActivity {
         m_disparray.Add(div);
 
         //29 July 2020     mImageView.setVisibility(View.GONE);
-
+/*
         AdvertisingIdClient.getAdvertisingId(this, new AdvertisingIdClient.Listener() {
 
             @Override
@@ -810,7 +811,7 @@ public class MainActivity extends AppCompatActivity {
                 // Callback when process fails
             }
         });
-
+*/
 
         mPaint = new Paint();
         mPaint.setAntiAlias(true);
@@ -1004,65 +1005,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     long RemoteRefreshSmil() {
-        dwnloadprms = new RemoteDownloadSMILPlaylist(contentonmediadrive, new OnEventListener<Integer>() {
-            @Override
-            public void onSuccess(Integer result) {
-
-
-                Log.d("RemoteRefreshSmil", "succeeded result=" + result + dwnloadprms.MediaContentList().size() + " items");
-
-
-                playnextOnUiThread();
-                setHideyBar();
-                getSupportActionBar().hide();
-                mWebView.clearCache(true);
-
-                StartDownLoadTask(dwnloadprms.MediaContentList());
-
-
-                if (dwnloadprms.TextContentList().size() > 0) {
-
-                    smiltextcontenindex = -1;
-                    textcontent stx = dwnloadprms.TextContentList().get(++smiltextcontenindex);
-                    tvMarq.setVisibility(View.VISIBLE);
-                    tvMarq.setText(stx.description);
-                    Log.d("RemoteRefreshSmil", "crawl text on message=" + stx.description);
-                    crawltext(stx.dur);
-                }
-
-
-            }
-
-            @Override
-            public void onFailure(Exception e) {
-
-                Log.d("RemoteRefreshSmil", "failed opening local document e=" + e.getMessage());
-
-
-                LocalOpenDocumentUIThread();
-
-
-                //  Toast.makeText(getApplicationContext(), "ERROR: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            }
-        });
-
-//        dwnloadprms.tvmsg=tvmsg;
-
-        //   dwnloadprms.tvMarq=tvMarq;
-        //    dwnloadprms.contentonmediadrive=contentonmediadrive;
 
         URL playlist;
-        int r1 = 0;
-        videoplayfailcount = 0;
-
-        error = "none";
-        smiltextcontenindex = -1;
-
-        String boxid = ids.mac_address;
-
-        if (boxid.length() < 2) boxid = ids.android_id;
-
         String url;
+        int r1 = 0;
+        String boxid = ids.mac_address;
+        error = "none";
+        if (boxid.length() < 2) boxid = ids.android_id;
 
         if (ids.location != null) {
             url = baseurl + "?email=" + ids.email + "&playlistname=" + ids.playlist.replace(" ", "%20") + "&error=" + error.replace(" ", "%20") + "&id=" + boxid + "&hdmi=" + ids.bHdmiSwitchSet + "&latitude=" + ids.location.getLatitude() + "&longitude=" + ids.location.getLongitude();
@@ -1074,11 +1023,60 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("RemoteRefreshSmil", "Connecting to Server url=" + url);
         try {
+                playlist = new URL(url);
+                dwnloadprms= DownloadPlayListFactory.downloadPlaylist(url);
+                dwnloadprms.init(contentonmediadrive);
+     //   dwnloadprms = new RemoteDownloadSMILPlaylist(contentonmediadrive);
+
+//        dwnloadprms.tvmsg=tvmsg;
+
+        //   dwnloadprms.tvMarq=tvMarq;
+        //    dwnloadprms.contentonmediadrive=contentonmediadrive;
 
 
-            playlist = new URL(url);
 
-            dwnloadprms.Start(playlist);
+        videoplayfailcount = 0;
+
+
+        smiltextcontenindex = -1;
+
+
+
+            dwnloadprms.Start(playlist,new OnEventListener<Integer>(){
+
+                @Override
+                public void onSuccess(Integer result) {
+
+                    Log.d("RemoteRefreshSmil", "succeeded result=" + result + dwnloadprms.MediaContentList().size() + " items");
+
+
+                    playnextOnUiThread();
+                    setHideyBar();
+                    Objects.requireNonNull(getSupportActionBar()).hide();
+                    mWebView.clearCache(true);
+
+                    StartDownLoadTask(dwnloadprms.MediaContentList());
+
+
+                    if (!dwnloadprms.TextContentList().isEmpty()) {
+
+                        smiltextcontenindex = -1;
+                        textcontent stx = dwnloadprms.TextContentList().get(++smiltextcontenindex);
+                        tvMarq.setVisibility(View.VISIBLE);
+                        tvMarq.setText(stx.description);
+                        Log.d("RemoteRefreshSmil", "crawl text on message=" + stx.description);
+                        crawltext(stx.dur);
+                    }
+                }
+
+                @Override
+                public void onFailure(Exception e) {
+                    Log.d("RemoteRefreshSmil", "failed opening local document e=" + e.getMessage());
+
+
+                    LocalOpenDocumentUIThread();
+                }
+            });
 
 
         } catch (MalformedURLException e) {
@@ -1094,7 +1092,7 @@ public class MainActivity extends AppCompatActivity {
     public void toggleHidyBar() {
 
 
-        if (getSupportActionBar().isShowing()) getSupportActionBar().hide();
+        if (Objects.requireNonNull(getSupportActionBar()).isShowing()) getSupportActionBar().hide();
         else getSupportActionBar().show();
     }
 
@@ -1116,7 +1114,7 @@ public class MainActivity extends AppCompatActivity {
             durThread = null;
         }
 
-        durThread = new Duration(timeout, () -> playnextOnUiThread());
+        durThread = new Duration(timeout, this::playnextOnUiThread);
     }
 
     @Override
@@ -1199,11 +1197,13 @@ public class MainActivity extends AppCompatActivity {
                     viewf.setVisibility(View.GONE);
                 }
                 if (sf != null) {
+                    assert getFragmentManager() != null;
                     getFragmentManager().beginTransaction()
                             .hide(sf)
                             .commit();
                 }
                 if (lf != null) {
+                    assert getFragmentManager() != null;
                     getFragmentManager().beginTransaction()
                             .hide(lf)
                             .commit();
@@ -1231,7 +1231,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                  else{
                     // invalid you can show invalid message
-                    Toast.makeText(getContext().getApplicationContext(), "Password Too Short", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Objects.requireNonNull(getContext()).getApplicationContext(), "Password Too Short", Toast.LENGTH_SHORT).show();
                     return false;
                 }
 
@@ -1489,6 +1489,7 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 // Task failed with an exception
                 Exception exception = task1.getException();
+                assert exception != null;
                 Log.d("Activity", exception.getMessage());
             }
 

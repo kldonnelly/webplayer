@@ -1,6 +1,6 @@
 package com.isb.webplayer;
 
-class mediacontent implements IMediaContent{
+public class mediacontent {
 
     public mediacontent(String f,media_type t)
     {
@@ -55,7 +55,7 @@ class mediacontent implements IMediaContent{
 
 
     NamedBitmap nb;
-    String url;
+    public String url;
     media_type type;
     double dur=100000;
     long modified=-1;
