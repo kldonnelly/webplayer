@@ -49,7 +49,7 @@ public class DisplayWebView implements IDisplay {
         mWebView.getSettings().setUseWideViewPort(true);
         mWebView.getSettings().setDomStorageEnabled(true);
         mWebView.getSettings().setAllowFileAccess(true);
-        mWebView.getSettings().setAppCacheEnabled(true);
+     //   mWebView.getSettings().setAppCacheEnabled(true);
         mWebView.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
         mWebView.setBackgroundColor(Color.BLACK);
         mWebView.setVisibility(View.GONE);

@@ -1,8 +1,11 @@
-package com.isb.webplayer;
+package nz.co.isb.webplayer;
 
 import android.content.Context;
-import android.support.test.InstrumentationRegistry;
-import android.support.test.runner.AndroidJUnit4;
+import android.os.Bundle;
+//import android.support.test.InstrumentationRegistry;
+//import android.support.test.runner.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.AndroidJUnit4;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -19,8 +22,8 @@ public class ExampleInstrumentedTest {
     @Test
     public void useAppContext() {
         // Context of the app under test.
-        Context appContext = InstrumentationRegistry.getTargetContext();
+        Bundle appContext = InstrumentationRegistry.getArguments();
 
-        assertEquals("nz.co.isb.webplayer", appContext.getPackageName());
+        assertEquals("nz.co.isb.webplayer", appContext.getParcelable(""));
     }
 }

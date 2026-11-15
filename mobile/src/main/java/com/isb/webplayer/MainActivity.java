@@ -2,7 +2,7 @@ package com.isb.webplayer;
 
 import android.accounts.Account;
 import android.accounts.AccountManager;
-import android.annotation.TargetApi;
+
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -21,19 +21,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
-
-
-import android.preference.EditTextPreference;
 import android.provider.Settings;
+import androidx.preference.Preference;
+import androidx.appcompat.widget.Toolbar;
 
-import android.support.annotation.NonNull;
-import android.support.v4.app.Fragment;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.app.AppCompatActivity;
-
-import android.support.v7.preference.Preference;
-import android.support.v7.widget.Toolbar;
-import android.text.InputType;
 import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.Menu;
@@ -50,7 +41,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.EditText;
+
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -74,7 +65,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import android.util.Log;
@@ -97,17 +87,17 @@ import com.sprylab.android.widget.TextureVideoView;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-
-import android.support.v7.preference.PreferenceFragmentCompat;
-import android.support.v7.preference.PreferenceManager;
 import android.widget.Toast;
+import androidx.preference.PreferenceManager;
 
-//import net.pubnative.AdvertisingIdClient;
+import com.google.android.gms.ads.identifier.AdvertisingIdClient;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.common.net.InternetDomainName;
-
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceFragmentCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -179,7 +169,7 @@ public class MainActivity extends AppCompatActivity {
     };
 
 
-    private class SSLTolerentWebViewClient extends WebViewClient {
+    private static class SSLTolerentWebViewClient extends WebViewClient {
 
         private Activity activity = null;
 
@@ -191,7 +181,7 @@ public class MainActivity extends AppCompatActivity {
         public boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest request) {
             String url = request.getUrl().getPath();
             Log.d("Activity", "shouldOverrideUrlLoading url=" + url);
-            if (url.indexOf(interactiveurl) > -1) return false;
+            assert url != null;
 
             //   Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             //    activity.startActivity(intent);
@@ -207,10 +197,9 @@ public class MainActivity extends AppCompatActivity {
 
 
     protected boolean shouldAskPermissions() {
-        return (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP_MR1);
+        return true;
     }
 
-    @TargetApi(23)
     protected void askPermissions() {
         String[] permissions = {
                 "android.permission.READ_EXTERNAL_STORAGE",
@@ -752,7 +741,7 @@ public class MainActivity extends AppCompatActivity {
 
         mWebView = this.findViewById(R.id.webView1);
         File dir = this.getCacheDir();
-        mWebView.getSettings().setAppCachePath(dir.getAbsolutePath());
+      //  mWebView.getSettings().setAppCachePath(dir.getAbsolutePath());
 
         DisplayWebView dwv = new DisplayWebView(mWebView, contentonmediadrive, new OnEventListener<Integer>() {
 
@@ -765,7 +754,7 @@ public class MainActivity extends AppCompatActivity {
             public void onFailure(Exception e) {
 
                 Duration(50000);
-                Log.d("Activity", e.getMessage());
+                Log.d("Activity", Objects.requireNonNull(e.getMessage()));
 
             }
         });
@@ -811,8 +800,8 @@ public class MainActivity extends AppCompatActivity {
                 // Callback when process fails
             }
         });
-*/
 
+*/
         mPaint = new Paint();
         mPaint.setAntiAlias(true);
         mPaint.setStrokeWidth(1);
