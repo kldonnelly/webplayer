@@ -3,14 +3,42 @@ import static android.content.ContentValues.TAG;
 
 import android.util.Log;
 
+import org.w3c.dom.Document;
+
+import java.io.InputStream;
 import java.net.URL;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
 
 
 
-class RemoteDownloadJSONPlaylist implements IPlaylistDownload{
+class RemoteDownloadJSONPlaylist implements IConnectPlaylist{
+
+
+    @Override
+    public boolean IsSupported(String url) {
+        return url.contains("json");
+    }
+
+    @Override
+    public void Connect(String stream, OnEventListener<Integer> callback) {
+
+    }
+
+    @Override
+    public int textColor() {
+        return 0;
+    }
+
+    @Override
+    public int textBackGroundColor() {
+        return 0;
+    }
+
+    @Override
+    public float backgroundOpacity() {
+        return 0;
+    }
 
     @Override
     public void init(String dir) {
@@ -38,11 +66,6 @@ class RemoteDownloadJSONPlaylist implements IPlaylistDownload{
     }
 
     @Override
-    public void Start(URL url, OnEventListener callback) {
-
-    }
-
-    @Override
     public ArrayList<mediacontent> MediaContentList() {
         return null;
     }
@@ -51,26 +74,32 @@ class RemoteDownloadJSONPlaylist implements IPlaylistDownload{
     public ArrayList<textcontent> TextContentList() {
         return null;
     }
+
+    @Override
+    public void SaveDocument(String path) {
+
+    }
 }
 public class DownloadPlayListFactory {
-    public static IPlaylistDownload downloadPlaylist(String url) {
-        String ext=null;
-        if (url.contains("smil")){
-            Log.d(TAG, "smil playlist");
-            ext="smil";
-        }
-        else
-        {
-            Log.d(TAG, "not smil playlist");
+
+   static ArrayList<IConnectPlaylist>  playlists = new ArrayList<>();
+
+    public static void init(){
+        playlists.add(new SMILOpenRemote());
+        playlists.add(new RemoteDownloadJSONPlaylist());
+    }
+
+
+    public static IConnectPlaylist downloadPlaylist(String url) {
+
+
+        for (IConnectPlaylist playlist : playlists) {
+          if (playlist.IsSupported(url)){
+              Log.d(TAG, "url is supported");
+              return playlist;
+          }
         }
 
-        switch (ext) {
-            case "smil":
-                return new RemoteDownloadSMILPlaylist(url);
-            case "json":
-                return new RemoteDownloadJSONPlaylist();
-            default:
-                throw new IllegalArgumentException("Unsupported playlist type");
-        }
+        throw new IllegalArgumentException("Unsupported playlist type");
     }
 }

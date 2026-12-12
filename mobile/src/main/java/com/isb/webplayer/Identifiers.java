@@ -7,8 +7,6 @@ public class Identifiers {
     String email;
     String android_id;
 
-   // String latitude="0";
-  //  String longitude="0";
     Location location;
 
     String playlist;

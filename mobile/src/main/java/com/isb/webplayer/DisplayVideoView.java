@@ -86,7 +86,7 @@ public class DisplayVideoView implements IDisplay {
                     mCallBack.onSuccess(result_code.play_next.getValue());
                     return result_code.play_next.getValue();
                 } else {
-                    mVideoView.setVideoPath(localfile.getAbsolutePath());
+                    mVideoView.setVideoPath("file://"+localfile.getAbsolutePath());
                     mVideoView.setVisibility(View.VISIBLE);
                     Log.d("Activity", "setVideoPath="+mc.url+" fc="+videoplayfailcount);
 

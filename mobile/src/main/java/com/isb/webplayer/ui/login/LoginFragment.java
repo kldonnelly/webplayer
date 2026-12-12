@@ -44,6 +44,8 @@ public class LoginFragment extends Fragment {
     private FragmentLoginBinding binding;
     private String password;
     private String DomainName;
+
+    private String version;
     FragmentActivity listener;
     Menu menu;
     emailservice es=null;
@@ -78,10 +80,11 @@ public class LoginFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
+
         password = getArguments() != null ? getArguments().getString("password") : "i$b$signage";
         DomainName=getArguments() != null ? getArguments().getString("DomainName") : "none";
+        version = getArguments() != null ? getArguments().getString("version") : "none";
 
-        Log.d("Activity","Password=" +password+" DomainName="+DomainName);
     }
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -95,7 +98,9 @@ public class LoginFragment extends Fragment {
         final EditText passwordEditText = binding.password;
         final Button loginButton = binding.login;
         final Button emailButton = binding.email;
+        final TextView versionText = binding.version;
         final ProgressBar loadingProgressBar = binding.loading;
+        versionText.setText(version);
 
         loginViewModel.getLoginFormState().observe(getViewLifecycleOwner(), loginFormState -> {
             if (loginFormState == null) {

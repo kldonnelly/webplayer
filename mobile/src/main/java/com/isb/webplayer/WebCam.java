@@ -123,27 +123,32 @@ public class WebCam {
 		try
 		{
 				Calendar rightNow=Calendar.getInstance();
-
+				Camera.Parameters p =null;
 
 				mCamera = getCameraInstance(camera_index, err);
-				Camera.Parameters p= mCamera.getParameters();
+				if (mCamera!=null)
+					p = mCamera.getParameters();
 
-				p.set("playlist",ids.playlist);
+				if(p!=null) {
+					p.set("playlist", ids.playlist);
 
-				if(ids.location!=null && ids.location.getLatitude()!=0) {
-					p.removeGpsData();
-					p.setGpsLatitude(ids.location.getLatitude());
-					p.setGpsLongitude(ids.location.getLongitude());
-					p.setGpsAltitude(ids.location.getAltitude());
-					p.setGpsProcessingMethod(ids.location.getProvider().toUpperCase());
-					p.setGpsTimestamp(rightNow.getTimeInMillis() / 1000);
+					if (ids.location != null && ids.location.getLatitude() != 0) {
+						p.removeGpsData();
+						p.setGpsLatitude(ids.location.getLatitude());
+						p.setGpsLongitude(ids.location.getLongitude());
+						p.setGpsAltitude(ids.location.getAltitude());
+						p.setGpsProcessingMethod(ids.location.getProvider().toUpperCase());
+						p.setGpsTimestamp(rightNow.getTimeInMillis() / 1000);
+					}
 				}
 
-
+			if (mCamera!=null){
 				mCamera.setPreviewTexture(surfaceTexture);
 				mCamera.startPreview();
 				mCamera.setParameters(p);
 				mCamera.takePicture(null, null, pictureCallback);
+			}
+
 
 
 		}
